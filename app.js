@@ -5,6 +5,7 @@
   var CAT = { restaurant: "من أي مطعم؟", grocery: "من أي مقاضي أو بقالة؟", pharmacy: "من أي صيدلية؟", other: "من أي محل أو مكان استلام؟" };
   var S = { cat: "restaurant", pick: null, drop: null, target: "drop", quote: null, tip: 0, pay: "transfer", settings: null, merchantPhone: "" };
   var map = null, markers = {}, routeLayer = null;
+  window.__darbStarted = true; try { var bt = document.getElementById("boot"); if (bt) bt.style.display = "none"; } catch (e0) {}
 
   function inN(p) { return p && isFinite(p.lat) && isFinite(p.lng) && p.lat >= NAJRAN.minLat && p.lat <= NAJRAN.maxLat && p.lng >= NAJRAN.minLng && p.lng <= NAJRAN.maxLng; }
   function show(id, on) { var e = $(id); if (e) e.className = e.className.replace(/\s*hidden/g, "") + (on ? "" : " hidden"); }

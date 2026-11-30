@@ -10,10 +10,17 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/fonts/plex.css">
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/vendor/leaflet.css">
-</head>
+<link rel="stylesheet" href="/fonts/plex.css?v=20261130b">
+<link rel="stylesheet" href="/style.css?v=20261130b">
+<link rel="stylesheet" href="/vendor/leaflet.css?v=20261130b">
+<script>
+(function(){var n=0;window.__darbErr=[];
+window.onerror=function(m,s,l){window.__darbErr.push(m+" ("+String(s||"").split("/").pop()+":"+l+")");show()};
+function show(){var b=document.getElementById("boot");if(b){b.style.display="block";b.innerHTML="تعذر تشغيل الموقع على هذا المتصفح.<br><small dir=ltr>"+window.__darbErr.join("<br>").replace(/</g,"&lt;")+"</small><br><a href='/test.html'>افتح صفحة الفحص</a> | <a href='/reset.html'>تنظيف</a>"}}
+setTimeout(function(){if(!window.__darbStarted){window.__darbErr.push("app did not start in 8s");show()}},8000);
+try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}catch(e){}
+})();
+</script></head>
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="/">درب نجران<small>مشوارك على دربنا</small></a>
@@ -21,6 +28,7 @@
 </div></header>
 
 <main>
+<div id="boot" class="card" style="display:block">جاري تحميل الموقع... لو بقيت هذه الرسالة أكثر من 10 ثواني افتح <a href="/test.html">صفحة الفحص</a>.</div>
 <noscript><div class="card">الموقع يحتاج تفعيل جافا سكربت في المتصفح.</div></noscript>
 <div id="avail" class="msg note hidden">السواق غير متاح حاليًا. تقدر تجهز طلبك وتحاول بعد قليل.</div>
 
@@ -102,9 +110,9 @@
 </main>
 <footer>درب نجران، خدمة توصيل محلية. <a href="/privacy.html">الخصوصية</a></footer>
 
-<script src="/restaurants.js"></script>
-<script src="/common.js"></script>
-<script src="/vendor/leaflet.js" defer></script>
-<script src="/app.js" defer></script>
+<script src="/restaurants.js?v=20261130b"></script>
+<script src="/common.js?v=20261130b"></script>
+<script src="/vendor/leaflet.js?v=20261130b" defer></script>
+<script src="/app.js?v=20261130b" defer></script>
 </body>
 </html>

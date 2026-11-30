@@ -1,0 +1,7 @@
+/*
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-store
+/reset.html
+  Clear-Site-Data: "cache", "storage", "executionContexts"
+  Cache-Control: no-store

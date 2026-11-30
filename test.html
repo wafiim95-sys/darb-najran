@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فحص المتصفح</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;margin:0;padding:14px;background:#fff;color:#111;line-height:1.6;font-size:15px}h2{margin:0 0 8px}.r{border-bottom:1px solid #ddd;padding:6px 0;direction:ltr;text-align:left;word-break:break-all}.ok{color:#0a7a3d}.bad{color:#b00020;font-weight:bold}textarea{width:100%;height:150px;direction:ltr;font-size:12px}</style></head>
+<body><h2>فحص درب نجران</h2><p>صوّر هذه الشاشة وأرسلها.</p><div id="out"></div>
+<p><b>التقرير للنسخ:</b></p><textarea id="rep" readonly></textarea>
+<script>
+var out=document.getElementById("out"),rep=document.getElementById("rep"),lines=[];
+function add(t,ok){lines.push((ok===false?"FAIL ":"")+t);var d=document.createElement("div");d.className="r "+(ok===false?"bad":ok===true?"ok":"");d.textContent=t;out.appendChild(d);rep.value=lines.join("\n")}
+window.onerror=function(m,s,l,c){add("JS ERROR: "+m+" @"+(s||"").split("/").pop()+":"+l,false)};
+add("UA: "+navigator.userAgent);
+add("Screen: "+screen.width+"x"+screen.height+" dpr "+window.devicePixelRatio+", inner "+innerWidth+"x"+innerHeight);
+add("Lang: "+navigator.language+" | online: "+navigator.onLine+" | cookies: "+navigator.cookieEnabled);
+add("Location: "+location.href);
+function feat(n,v){add("feature "+n+": "+(v?"yes":"NO"),!!v)}
+feat("Promise",typeof Promise!=="undefined");feat("fetch",typeof fetch!=="undefined");feat("XMLHttpRequest",typeof XMLHttpRequest!=="undefined");
+feat("Object.hasOwn",!!Object.hasOwn);feat("Array.at",!![].at);feat("module scripts","noModule" in document.createElement("script"));feat("serviceWorker",!!navigator.serviceWorker);
+try{localStorage.setItem("t","1");localStorage.removeItem("t");add("localStorage: works",true)}catch(e){add("localStorage: BLOCKED ("+e.name+")",false)}
+try{sessionStorage.setItem("t","1");sessionStorage.removeItem("t");add("sessionStorage: works",true)}catch(e){add("sessionStorage: BLOCKED ("+e.name+")",false)}
+try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){add("service workers registered: "+rs.length+(rs.length?" (old one may interfere)":""),rs.length===0)})}catch(e){}
+function load(url){var t0=Date.now(),x=new XMLHttpRequest();x.open("GET",url+(url.indexOf("?")>-1?"&":"?")+"cb="+t0,true);x.timeout=15000;
+x.onload=function(){add(url+" -> "+x.status+" "+(x.getResponseHeader("content-type")||"")+" "+(x.responseText||"").length+"B "+(Date.now()-t0)+"ms",x.status<400)};
+x.onerror=function(){add(url+" -> NETWORK ERROR "+(Date.now()-t0)+"ms",false)};x.ontimeout=function(){add(url+" -> TIMEOUT",false)};x.send()}
+["/","/style.css","/common.js","/app.js","/restaurants.js","/vendor/leaflet.js","/vendor/leaflet.css","/fonts/plex.css","/api/service"].forEach(load);
+var im=new Image(),t1=Date.now();im.onload=function(){add("map tile (openstreetmap) loaded "+(Date.now()-t1)+"ms",true)};im.onerror=function(){add("map tile (openstreetmap) FAILED to load",false)};im.src="https://tile.openstreetmap.org/12/2400/1750.png?cb="+t1;
+setTimeout(function(){add("done")},16000);
+</script></body></html>

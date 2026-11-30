@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تنظيف</title></head>
+<body style="font-family:Tahoma,Arial,sans-serif;padding:24px;line-height:1.9">
+<h2>تم تنظيف بيانات الموقع من المتصفح</h2>
+<p id="m">جاري التنظيف...</p>
+<p><a href="/?v=1">افتح درب نجران</a> &nbsp; | &nbsp; <a href="/test.html">صفحة الفحص</a></p>
+<script>
+try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});document.getElementById("m").textContent="تم. المسجلات المحذوفة: "+rs.length})}else{document.getElementById("m").textContent="تم."}}catch(e){document.getElementById("m").textContent="تم."}
+try{if(window.caches)caches.keys().then(function(k){k.forEach(function(x){caches.delete(x)})})}catch(e){}
+</script></body></html>

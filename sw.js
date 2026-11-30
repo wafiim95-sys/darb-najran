@@ -1,2 +1,10 @@
-self.addEventListener("install",()=>self.skipWaiting());
-self.addEventListener("activate",(e)=>e.waitUntil(self.clients.claim()));
+/* Kill-switch: removes any old service worker and caches, then unregisters itself. */
+self.addEventListener("install", function () { self.skipWaiting(); });
+self.addEventListener("activate", function (e) {
+  e.waitUntil(
+    caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })
+      .then(function () { return self.registration.unregister(); })
+      .then(function () { return self.clients.matchAll(); })
+      .then(function (cs) { cs.forEach(function (c) { try { c.navigate(c.url); } catch (x) {} }); })
+  );
+});
