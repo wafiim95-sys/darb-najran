@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة السواق | درب نجران</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/fonts/plex.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/driver.html">لوحة السواق<small>درب نجران</small></a><a class="nav" href="/" style="text-decoration:none;color:#225d4c">الصفحة الرئيسية</a></div></header>
+<main>
+<div id="login" class="card">
+  <h2>دخول السواق</h2>
+  <label for="pin">الرقم السري</label>
+  <input type="password" id="pin" autocomplete="current-password" dir="ltr">
+  <div class="msg err hidden" id="err-login"></div>
+  <button type="button" class="btn" id="btn-login">دخول</button>
+</div>
+<div id="panel" class="hidden">
+  <div class="card">
+    <h2>جاهزيتي</h2>
+    <label><input type="checkbox" id="avail"> متاح لاستقبال الطلبات</label>
+    <button type="button" class="btn alt small" id="btn-loc">تحديث موقعي الحالي</button>
+    <p class="hint" id="loc-state"></p>
+    <label for="wa">رقم واتساب السواق (يظهر للزبون زر إرسال الطلب)</label>
+    <input type="tel" id="wa" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx">
+    <button type="button" class="btn alt small" id="btn-wa">حفظ الرقم</button>
+    <div class="msg ok hidden" id="ok-set"></div>
+    <div class="msg err hidden" id="err-set"></div>
+  </div>
+  <div class="card"><h2>الطلبات <button type="button" class="chip" id="btn-refresh" style="float:left">تحديث</button></h2><div id="orders"></div></div>
+  <button type="button" class="btn alt" id="btn-logout">خروج</button>
+</div>
+</main>
+<script src="/common.js"></script>
+<script src="/driver.js"></script>
+</body>
+</html>

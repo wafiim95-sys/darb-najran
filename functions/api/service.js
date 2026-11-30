@@ -55,6 +55,16 @@ async function saveOrders(env, orders) {
   await env.DARB_KV.put("orders", JSON.stringify(orders.slice(0, 500)));
 }
 
+async function pinBlocked(request, env) {
+  const ip = request.headers.get("cf-connecting-ip") || "x";
+  const key = "pinfail:" + ip;
+  const n = parseInt((await env.DARB_KV.get(key)) || "0", 10);
+  return { key, n, blocked: n >= 8 };
+}
+async function pinFailed(env, st) {
+  await env.DARB_KV.put(st.key, String(st.n + 1), { expirationTtl: 900 });
+}
+
 function checkPin(request, env) {
   const pin = request.headers.get("x-darb-pin") || "";
   return !!env.DARB_PIN && pin === env.DARB_PIN;
@@ -186,6 +196,16 @@ async function handleUpdate(env, body, isDriver) {
   return order;
 }
 
+async function handleCancel(env, body) {
+  const token = String((body && body.token) || "");
+  const orders = await getOrders(env);
+  const order = token && orders.find((o) => o.trackToken === token);
+  if (!order || order.status !== "new") throw new Error("لا يمكن إلغاء هذا الطلب.");
+  order.status = "cancelled";
+  await saveOrders(env, orders);
+  return { code: order.code, status: order.status };
+}
+
 async function handleSearch(body) {
   const q = String((body && body.query) || "").trim();
   if (q.length < 3) return [];
@@ -255,9 +275,17 @@ export async function onRequestGet(context) {
   const url = new URL(request.url);
   const settings = await getSettings(env);
   settings.payments = { electronic: !!env.MOYASAR_SECRET };
+  if (request.headers.get("x-darb-pin")) {
+    const st0 = await pinBlocked(request, env);
+    if (st0.blocked) return json({ error: "محاولات كثيرة. انتظر 15 دقيقة." }, 429);
+  }
   const isDriver = checkPin(request, env);
-  if (request.headers.get("x-darb-pin") && !isDriver)
+  if (request.headers.get("x-darb-pin") && !isDriver) {
+    const st = await pinBlocked(request, env);
+    if (st.blocked) return json({ error: "محاولات كثيرة. انتظر 15 دقيقة." }, 429);
+    await pinFailed(env, st);
     return json({ error: "رمز الدخول غير صحيح" }, 401);
+  }
   const trackParam = url.searchParams.get("track");
   if (trackParam) {
     const o = (await getOrders(env)).find((x) => x.trackToken && x.trackToken === trackParam);
@@ -277,17 +305,9 @@ export async function onRequestGet(context) {
       driverPhone: settings.driverPhone || "",
     });
   }
-  const phoneParam = url.searchParams.get("phone");
   let orders = [];
   if (isDriver) {
     orders = await getOrders(env);
-  } else if (phoneParam) {
-    try {
-      const phone = normalizePhone(phoneParam);
-      orders = (await getOrders(env)).filter((o) => o.phone === phone);
-    } catch {
-      orders = [];
-    }
   }
   return json({ settings, orders, driver: isDriver });
 }
@@ -300,9 +320,17 @@ export async function onRequestPost(context) {
   } catch {
     return json({ error: "طلب غير صالح" }, 400);
   }
+  if (request.headers.get("x-darb-pin")) {
+    const st0 = await pinBlocked(request, env);
+    if (st0.blocked) return json({ error: "محاولات كثيرة. انتظر 15 دقيقة." }, 429);
+  }
   const isDriver = checkPin(request, env);
-  if (request.headers.get("x-darb-pin") && !isDriver)
+  if (request.headers.get("x-darb-pin") && !isDriver) {
+    const st = await pinBlocked(request, env);
+    if (st.blocked) return json({ error: "محاولات كثيرة. انتظر 15 دقيقة." }, 429);
+    await pinFailed(env, st);
     return json({ error: "رمز الدخول غير صحيح" }, 401);
+  }
   const origin = new URL(request.url).origin;
   try {
     switch (body.action) {
@@ -312,6 +340,8 @@ export async function onRequestPost(context) {
         return json(await handleCreate(env, body));
       case "update":
         return json(await handleUpdate(env, body, isDriver));
+      case "cancel":
+        return json(await handleCancel(env, body));
       case "search":
         return json(await handleSearch(body));
       case "settings": {

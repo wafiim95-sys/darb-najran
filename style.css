@@ -1,0 +1,55 @@
+@charset "utf-8";
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:#f6f4ef;color:#1d2b26;line-height:1.7;font-size:16px}
+a{color:#225d4c}
+.top{background:#fff;border-bottom:1px solid #e6e2d8;position:sticky;top:0;z-index:20}
+.top-in{max-width:640px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:21px;font-weight:700;color:#225d4c;text-decoration:none}
+.brand small{display:block;font-size:12px;font-weight:400;color:#6b7873;margin-top:-4px}
+.nav a{display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none;color:#44524c;font-size:15px}
+.nav a.on{background:#225d4c;color:#fff}
+main{max-width:640px;margin:0 auto;padding:14px 16px 60px}
+.hero{background:#225d4c;color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+.hero h1{margin:0 0 4px;font-size:22px;line-height:1.4}
+.hero p{margin:0;color:#d6e6df;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 5px rgba(0,0,0,.07)}
+.card h2{font-size:17px;margin:0 0 10px;color:#225d4c}
+label{display:block;font-size:14px;color:#44524c;margin:10px 0 4px}
+input[type=text],input[type=tel],input[type=password],input[type=datetime-local],textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #d3d9d5;border-radius:12px;background:#fff;color:#1d2b26}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #c9a24a;border-color:#c9a24a}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;border:1px solid #d3d9d5;background:#fff;color:#1d2b26;border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip.on{background:#225d4c;color:#fff;border-color:#225d4c}
+.btn{display:block;width:100%;font:inherit;font-weight:600;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px;background:#225d4c;color:#fff;cursor:pointer;margin-top:12px}
+.btn.alt{background:#fff;color:#225d4c;border:1px solid #225d4c}
+.btn.gold{background:#c9a24a;color:#1d2b26}
+.btn.small{display:inline-block;width:auto;padding:8px 12px;margin:6px 0 0 6px;font-size:14px}
+.btn[disabled]{opacity:.55}
+.list{max-height:230px;overflow:auto;border:1px solid #e6e2d8;border-radius:12px;margin-top:8px}
+.list button{display:block;width:100%;text-align:right;font:inherit;background:#fff;border:0;border-bottom:1px solid #eee;padding:10px 12px;cursor:pointer;color:#1d2b26}
+.list button small{display:block;color:#6b7873;font-size:12px}
+.list button:last-child{border-bottom:0}
+.pt{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 12px;background:#f2f5f3;border-radius:10px;margin-top:8px;font-size:14px}
+.pt b{color:#225d4c}
+.pt.empty{color:#8a958f}
+#map{height:260px;border-radius:12px;margin-top:10px;background:#e9eeeb}
+.msg{padding:10px 12px;border-radius:10px;margin-top:10px;font-size:14px}
+.msg.err{background:#fdeaea;color:#9b2c2c}
+.msg.ok{background:#e6f3ec;color:#1f5a41}
+.msg.note{background:#fbf4e1;color:#6b5314}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0efe9;font-size:15px}
+.row.total{font-weight:700;font-size:18px;border-bottom:0;color:#225d4c}
+.hint{font-size:13px;color:#6b7873;margin:8px 0 0}
+.hidden{display:none!important}
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{padding:6px 0;color:#9aa5a0;display:flex;gap:10px;align-items:center}
+.steps li i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#e3e8e5;display:inline-block;text-align:center;line-height:24px;font-size:13px}
+.steps li.done{color:#1d2b26}.steps li.done i{background:#225d4c;color:#fff}
+.steps li.now{color:#225d4c;font-weight:700}.steps li.now i{background:#c9a24a;color:#fff}
+.code{font-weight:700;direction:ltr;display:inline-block}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#eef2ef;font-size:13px}
+.badge.new{background:#fbf4e1}.badge.accepted,.badge.picked{background:#e3eef9}.badge.delivered{background:#e6f3ec}.badge.cancelled{background:#fdeaea}
+footer{max-width:640px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:#6b7873;text-align:center}
+.leaflet-container{font-family:inherit}
