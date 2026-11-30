@@ -7,6 +7,7 @@ const DEFAULT_SETTINGS = {
   driver: { lat: 17.5653, lng: 44.2286, label: "موقع المندوب التجريبي" },
   simulation: true,
   available: true,
+  driverPhone: "",
   updatedAt: 0,
 };
 const STATUSES = ["new", "accepted", "picked", "delivered", "cancelled"];
@@ -136,6 +137,8 @@ async function handleCreate(env, body) {
     phone,
     payment,
     quote,
+    tip: [0, 2, 5, 10].includes(Number(body.tip)) ? Number(body.tip) : 0,
+    trackToken: crypto.randomUUID().replace(/-/g, ""),
     status: "new",
     paid: false,
     waitingAt: null,
@@ -217,7 +220,7 @@ async function handleCreatePayment(env, body, origin) {
   const order = orders.find((o) => o.id === (body && body.id));
   if (!order) throw new Error("الطلب غير موجود.");
   if (order.paid) return { paid: true, code: order.code };
-  const amount = Math.max(100, Math.round(order.quote.fare.total * 100));
+  const amount = Math.max(100, Math.round((order.quote.fare.total + (order.tip || 0)) * 100));
   const invoice = await moyasarFetch(env, "/invoices", {
     method: "POST",
     body: JSON.stringify({
@@ -255,6 +258,25 @@ export async function onRequestGet(context) {
   const isDriver = checkPin(request, env);
   if (request.headers.get("x-darb-pin") && !isDriver)
     return json({ error: "رمز الدخول غير صحيح" }, 401);
+  const trackParam = url.searchParams.get("track");
+  if (trackParam) {
+    const o = (await getOrders(env)).find((x) => x.trackToken && x.trackToken === trackParam);
+    if (!o) return json({ error: "رابط المتابعة غير صحيح" }, 404);
+    const d = o.quote.draft;
+    return json({
+      code: o.code,
+      status: o.status,
+      merchant: d.merchant,
+      drop: d.points[d.points.length - 1].label,
+      total: o.quote.fare.total,
+      tip: o.tip || 0,
+      minutes: o.quote.minutes,
+      scheduled: d.timing === "scheduled" ? d.scheduled : "",
+      paid: !!o.paid,
+      createdAt: o.createdAt,
+      driverPhone: settings.driverPhone || "",
+    });
+  }
   const phoneParam = url.searchParams.get("phone");
   let orders = [];
   if (isDriver) {
@@ -300,6 +322,9 @@ export async function onRequestPost(context) {
           ...(body.driver ? { driver: body.driver } : {}),
           ...(typeof body.simulation === "boolean" ? { simulation: body.simulation } : {}),
           ...(typeof body.available === "boolean" ? { available: body.available } : {}),
+          ...(typeof body.driverPhone === "string"
+            ? { driverPhone: body.driverPhone.trim() === "" ? "" : normalizePhone(body.driverPhone) }
+            : {}),
           updatedAt: Date.now(),
         };
         await env.DARB_KV.put("settings", JSON.stringify(next));

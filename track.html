@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>متابعة الطلب | درب نجران</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f6f4ef;color:#1d2b26}
+main{max-width:440px;margin:0 auto;padding:24px 18px}
+h1{font-size:22px;color:#225d4c;margin:0 0 4px}
+.card{background:#fff;border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 1px 6px #0001}
+.steps{list-style:none;padding:0;margin:8px 0 0}
+.steps li{display:flex;align-items:center;gap:12px;padding:10px 0;color:#9aa5a0}
+.steps li b{width:26px;height:26px;border-radius:50%;background:#e3e8e5;display:inline-grid;place-items:center;font-size:13px}
+.steps li.done{color:#1d2b26}.steps li.done b{background:#225d4c;color:#fff}
+.steps li.now{color:#225d4c;font-weight:700}.steps li.now b{background:#c9a24a;color:#fff}
+.meta{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee}
+.cancel{background:#fdeaea;color:#a33;padding:12px;border-radius:12px;text-align:center}
+a.btn{display:block;text-align:center;background:#225d4c;color:#fff;border-radius:12px;padding:12px;text-decoration:none;margin-top:12px}
+small{color:#6b7873}
+</style></head><body><main>
+<h1>درب نجران</h1><small>متابعة طلبك</small>
+<div id="app" class="card">جاري التحميل…</div>
+</main>
+<script>
+const T=new URLSearchParams(location.search).get("t")||"";
+const ST=[["new","وصل الطلب وينتظر قبول السواق"],["accepted","السواق قبل طلبك"],["picked","السواق استلم الطلب"],["delivered","وصل الطلب"]];
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function load(){
+  const app=document.getElementById("app");
+  if(!T){app.textContent="رابط المتابعة ناقص.";return}
+  try{
+    const r=await fetch("/api/service?track="+encodeURIComponent(T),{cache:"no-store"});
+    const d=await r.json();
+    if(!r.ok){app.textContent=d.error||"تعذر التحميل";return}
+    let h="<b dir=ltr>"+esc(d.code)+"</b>";
+    if(d.status==="cancelled"){h+="<p class=cancel>تم إلغاء الطلب</p>"}
+    else{
+      const idx=ST.findIndex(x=>x[0]===d.status);
+      h+="<ul class=steps>"+ST.map((x,i)=>"<li class='"+(i<idx||d.status==="delivered"?"done":i===idx?"now":"")+"'><b>"+(i<idx||d.status==="delivered"?"✓":i+1)+"</b>"+x[1]+"</li>").join("")+"</ul>";
+    }
+    h+="<div class=meta><span>من</span><span>"+esc(d.merchant)+"</span></div>";
+    h+="<div class=meta><span>إلى</span><span>"+esc(d.drop)+"</span></div>";
+    h+="<div class=meta><span>الأجرة</span><span>"+esc(d.total)+" ر.س"+(d.tip?" + بقشيش "+esc(d.tip):"")+"</span></div>";
+    if(d.scheduled)h+="<div class=meta><span>الموعد</span><span>"+esc(d.scheduled)+"</span></div>";
+    if(d.driverPhone){const n=String(d.driverPhone).replace(/\D/g,"").replace(/^0/,"966");h+="<a class=btn href='https://wa.me/"+n+"'>كلم السواق واتساب</a>"}
+    app.innerHTML=h;
+  }catch(e){app.textContent="تعذر الاتصال، سنحاول مرة ثانية…"}
+}
+load();setInterval(load,10000);
+</script></body></html>
