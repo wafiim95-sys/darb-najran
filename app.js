@@ -43,12 +43,13 @@
   }
   function renderRests() {
     var box = $("rest-list"), q = $("merchant").value.trim().toLowerCase();
-    if (S.cat !== "restaurant") { show("rest-list", false); show("rest-note", false); return; }
-    var items = (window.DARB_RESTAURANTS || []).filter(function (r) { return !q || r.n.toLowerCase().indexOf(q) > -1; });
+    var src = S.cat === "restaurant" ? (window.DARB_RESTAURANTS || []) : ((window.DARB_PLACES || {})[S.cat] || []);
+    if (!src.length) { show("rest-list", false); show("rest-note", false); return; }
+    var items = src.filter(function (r) { return !q || r.n.toLowerCase().indexOf(q) > -1; });
     var h = "";
     for (var i = 0; i < items.length; i++) {
       var r = items[i];
-      h += '<button type="button" data-i="' + (window.DARB_RESTAURANTS.indexOf(r)) + '">' + logo(r.n) + '<span class="nm">' + esc(AR[r.n] || r.n) + "</span></button>";
+      h += '<button type="button" data-i="' + src.indexOf(r) + '">' + logo(r.n) + '<span class="nm">' + esc(AR[r.n] || r.n) + "</span></button>";
     }
     box.innerHTML = h || '<div style="padding:10px;color:#6b7873">ما لقينا مطعم بهذا الاسم. اكتب اسمه كامل وحدد موقعه على الخريطة.</div>';
     show("rest-list", true); show("rest-note", true);
@@ -56,7 +57,7 @@
   $("rest-list").addEventListener("click", function (e) {
     var t = e.target; while (t && t !== this && !t.getAttribute("data-i")) t = t.parentNode;
     if (!t || t === this) return;
-    var r = window.DARB_RESTAURANTS[+t.getAttribute("data-i")];
+    var r = (S.cat === "restaurant" ? window.DARB_RESTAURANTS : window.DARB_PLACES[S.cat])[+t.getAttribute("data-i")];
     $("merchant").value = r.n; S.merchantPhone = r.p || "";
     setPoint("pick", { lat: r.lat, lng: r.lng, label: r.n, fromList: true });
     S.target = "drop"; updateTargets();
