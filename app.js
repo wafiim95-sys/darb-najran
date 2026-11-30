@@ -34,6 +34,15 @@
   }
 
   /* ---------- categories & merchants ---------- */
+  var AR = { "Kudu": "كودو", "Herfy": "هرفي", "Brost chicken": "برست دجاج", "Alshwaia house restaurant": "بيت الشواية", "Algrmoshi restaurant": "القرموشي", "Alremal restaurant": "الرمال", "Shalimar restaurant": "شاليمار", "Yemeni Restaurant": "مطعم يمني", "Donut Land": "دونات لاند" };
+  var ICONS = [["دونت", "🍩"], ["donut", "🍩"], ["ماكدونالدز", "🍔"], ["كودو", "🥪"], ["kudu", "🥪"], ["herfy", "🍔"], ["برست", "🍗"], ["brost", "🍗"], ["فروج", "🍗"], ["عصائر", "🥤"], ["كافه", "☕"], ["كباب", "🍢"], ["مشوي", "🍖"], ["شواية", "🍖"], ["alshwaia", "🍖"], ["شعبي", "🍲"], ["يمني", "🍲"], ["yemeni", "🍲"], ["الباخرة", "🐟"], ["طازج", "🥗"]];
+  var COLORS = ["#225d4c", "#b5651d", "#7a3b69", "#1f5f8b", "#9c2f2f", "#5b6b1f", "#3d4a8c", "#8a5a00"];
+  function logo(n) {
+    var low = n.toLowerCase(), ic = "🍽️", s = 0, i;
+    for (i = 0; i < ICONS.length; i++) { if (low.indexOf(ICONS[i][0]) > -1) { ic = ICONS[i][1]; break; } }
+    for (i = 0; i < n.length; i++) s = (s + n.charCodeAt(i) * (i + 1)) % 997;
+    return '<span class="lg" style="background:' + COLORS[s % COLORS.length] + '">' + ic + "</span>";
+  }
   function renderRests() {
     var box = $("rest-list"), q = $("merchant").value.trim().toLowerCase();
     if (S.cat !== "restaurant") { show("rest-list", false); show("rest-note", false); return; }
@@ -41,7 +50,7 @@
     var h = "";
     for (var i = 0; i < items.length; i++) {
       var r = items[i];
-      h += '<button type="button" data-i="' + (window.DARB_RESTAURANTS.indexOf(r)) + '">' + esc(r.n) + (r.p ? "<small>هاتف: <span dir=ltr>" + esc(r.p) + "</span></small>" : "") + "</button>";
+      h += '<button type="button" data-i="' + (window.DARB_RESTAURANTS.indexOf(r)) + '">' + logo(r.n) + '<span class="nm">' + esc(AR[r.n] || r.n) + "</span></button>";
     }
     box.innerHTML = h || '<div style="padding:10px;color:#6b7873">ما لقينا مطعم بهذا الاسم. اكتب اسمه كامل وحدد موقعه على الخريطة.</div>';
     show("rest-list", true); show("rest-note", true);

@@ -10,9 +10,9 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/fonts/plex.css?v=20261130b">
-<link rel="stylesheet" href="/style.css?v=20261130b">
-<link rel="stylesheet" href="/vendor/leaflet.css?v=20261130b">
+<link rel="stylesheet" href="/fonts/plex.css?v=20261130c">
+<link rel="stylesheet" href="/style.css?v=20261130c">
+<link rel="stylesheet" href="/vendor/leaflet.css?v=20261130c">
 <script>
 (function(){var n=0;window.__darbErr=[];
 window.onerror=function(m,s,l){window.__darbErr.push(m+" ("+String(s||"").split("/").pop()+":"+l+")");show()};
@@ -47,7 +47,7 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(f
     </div>
     <label for="merchant" id="lbl-merchant">من أي مطعم؟</label>
     <input type="text" id="merchant" maxlength="120" autocomplete="off" placeholder="اكتب الاسم أو اختر من القائمة">
-    <div class="list" id="rest-list"></div>
+    <div class="list rg" id="rest-list"></div>
     <p class="hint" id="rest-note">قائمة المطاعم من خرائط OpenStreetMap العامة وقد لا تشمل كل المطاعم. لو مطعمك مو موجود اكتب اسمه وحدد موقعه على الخريطة.</p>
     <label for="details">وش تبغى بالضبط؟</label>
     <textarea id="details" maxlength="500" placeholder="مثال: وجبة برست مع بطاطس، بدون مخلل"></textarea>
@@ -64,9 +64,11 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(f
     <input type="text" id="search" maxlength="80" placeholder="اسم الحي أو الشارع أو المكان">
     <div class="list hidden" id="search-list"></div>
     <div id="map"></div>
+    <details><summary class="hint">خيارات إضافية</summary>
     <label><input type="checkbox" id="return"> مشوار عودة (يرجع السواق للاستلام)</label>
     <label><input type="checkbox" id="sched"> اطلب لوقت لاحق</label>
     <input type="datetime-local" id="when" class="hidden">
+    </details>
     <div class="msg err hidden" id="err-form"></div>
     <button type="button" class="btn" id="btn-quote">احسب الأجرة</button>
   </div>
@@ -110,9 +112,9 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(f
 </main>
 <footer>درب نجران، خدمة توصيل محلية. <a href="/privacy.html">الخصوصية</a></footer>
 
-<script src="/restaurants.js?v=20261130b"></script>
-<script src="/common.js?v=20261130b"></script>
-<script src="/vendor/leaflet.js?v=20261130b" defer></script>
-<script src="/app.js?v=20261130b" defer></script>
+<script src="/restaurants.js?v=20261130c"></script>
+<script src="/common.js?v=20261130c"></script>
+<script src="/vendor/leaflet.js?v=20261130c" defer></script>
+<script src="/app.js?v=20261130c" defer></script>
 </body>
 </html>
