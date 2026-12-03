@@ -36,7 +36,9 @@
   /* ---------- categories & merchants ---------- */
   var AR = { "Kudu": "كودو", "Herfy": "هرفي", "Brost chicken": "برست دجاج", "Alshwaia house restaurant": "بيت الشواية", "Algrmoshi restaurant": "القرموشي", "Alremal restaurant": "الرمال", "Shalimar restaurant": "شاليمار", "Yemeni Restaurant": "مطعم يمني", "Donut Land": "دونات لاند" };
   var COLORS = ["#225d4c", "#b5651d", "#7a3b69", "#1f5f8b", "#9c2f2f", "#5b6b1f", "#3d4a8c", "#8a5a00"];
+  var LOGOS = { "Kudu": "kudu", "كودو": "kudu", "ماكدونالدز": "mcdonalds", "دانكن دونتس": "dunkin" };
   function logo(n) {
+    if (LOGOS[n]) return '<img class="lg img" src="/logos/' + LOGOS[n] + '.png" alt="" loading="lazy">';
     var t = (AR[n] || n).replace(/^(مطعم|مطاعم|ال)\s*/, ""), ch = t.charAt(0) || "?", s = 0, i;
     for (i = 0; i < n.length; i++) s = (s + n.charCodeAt(i) * (i + 1)) % 997;
     return '<span class="lg" style="background:' + COLORS[s % COLORS.length] + '">' + esc(ch.toUpperCase()) + "</span>";
